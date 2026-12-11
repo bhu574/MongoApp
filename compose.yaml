@@ -1,0 +1,24 @@
+services:
+    mongo:
+        image: mongo:8
+        ports:
+            - "27018:27017"
+        volumes:
+            - mongo_data:/data/db
+            - ./db:/seed:ro
+    app:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        depends_on:
+            - mongo
+        environment:
+            MONGODB_URI: mongodb://mongo:27017/
+        stdin_open: true
+        tty: true
+        volumes:
+            - .:/app
+            - ./db:/seed:ro
+
+volumes:
+    mongo_data:
